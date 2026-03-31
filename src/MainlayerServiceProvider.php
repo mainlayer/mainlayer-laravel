@@ -3,7 +3,9 @@
 namespace Mainlayer\Laravel;
 
 use Illuminate\Support\ServiceProvider;
+use Mainlayer\Laravel\Commands\CheckSubscriptionCommand;
 use Mainlayer\Laravel\Commands\MainlayerSetupCommand;
+use Mainlayer\Laravel\Commands\SyncMainlayerSubscriptionsCommand;
 use Mainlayer\Laravel\Middleware\RequireMainlayerPayment;
 
 class MainlayerServiceProvider extends ServiceProvider
@@ -68,6 +70,8 @@ class MainlayerServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([
                 MainlayerSetupCommand::class,
+                SyncMainlayerSubscriptionsCommand::class,
+                CheckSubscriptionCommand::class,
             ]);
         }
     }
